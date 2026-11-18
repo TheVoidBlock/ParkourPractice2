@@ -8,6 +8,7 @@ import net.minecraft.client.player.KeyboardInput;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityTypes;
@@ -21,9 +22,7 @@ import net.minecraft.world.item.component.UseCooldown;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.NonNull;
 
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Objects;
+import java.util.*;
 import java.util.function.BiFunction;
 
 public class GhostPlayer extends LocalPlayer {
@@ -61,6 +60,24 @@ public class GhostPlayer extends LocalPlayer {
 
         this.snapTo(owner.position(), owner.getYRot(), owner.getXRot());
         this.setDeltaMovement(owner.getDeltaMovement());
+
+        syncEntityData();
+    }
+
+    private void syncEntityData() {
+        List<SynchedEntityData.DataValue<?>> ownerNonDefaultValues = owner.getEntityData().getNonDefaultValues();
+        this.getEntityData().assignValues(ownerNonDefaultValues == null ? Collections.emptyList() : ownerNonDefaultValues);
+    }
+
+    private void syncInventory() {
+        Inventory inventory = this.getInventory();
+        Inventory ownerInventory = owner.getInventory();
+
+        for(int slot = 0; slot < ownerInventory.getContainerSize(); ++slot) {
+            inventory.setItem(slot, ownerInventory.getItem(slot));
+        }
+
+        inventory.setSelectedSlot(ownerInventory.getSelectedSlot());
     }
 
     public static void initializeUsableItems() {
@@ -114,17 +131,6 @@ public class GhostPlayer extends LocalPlayer {
         }
     }
 
-    private void copyInventory() {
-        Inventory inventory = this.getInventory();
-        Inventory ownerInventory = owner.getInventory();
-
-        for(int slot = 0; slot < ownerInventory.getContainerSize(); ++slot) {
-            inventory.setItem(slot, ownerInventory.getItem(slot));
-        }
-
-        inventory.setSelectedSlot(ownerInventory.getSelectedSlot());
-    }
-
     private void predictElytra() {
         if(this.isFallFlying() && this.onGround()) {
             this.stopFallFlying();
@@ -134,7 +140,7 @@ public class GhostPlayer extends LocalPlayer {
     @Override
     public void tick() {
         predictElytra();
-        copyInventory();
+        syncInventory();
 
         super.tick();
     }
