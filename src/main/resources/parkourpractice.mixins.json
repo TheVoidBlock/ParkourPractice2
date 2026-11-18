@@ -1,0 +1,31 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "io.github.thevoidblock.parkourpractice.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "CameraMixin",
+    "ClientCommonPacketListenerImplAccessor",
+    "ClientPacketListenerAccessor",
+    "GuiGraphicsExtractorMixin",
+    "KeyboardInputMixin",
+    "LevelExtractorMixin",
+    "LivingEntityRendererMixin",
+    "LocalPlayerAccessor",
+    "MinecraftMixin",
+    "MouseHandlerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  },
+  "mixinextras": {
+    "minVersion": "0.5.4"
+  },
+  "mixins": [
+    "FireworkRocketEntityAccessor",
+    "ThrownEnderpearlAccessor"
+  ]
+}
