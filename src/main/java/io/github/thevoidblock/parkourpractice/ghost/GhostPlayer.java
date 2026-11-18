@@ -6,6 +6,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.KeyboardInput;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
@@ -26,6 +27,8 @@ import java.util.Objects;
 import java.util.function.BiFunction;
 
 public class GhostPlayer extends LocalPlayer {
+    public static final int TINT_COLOR = 0x80FFFFFF;
+
     private static final Map<Item, BiFunction<GhostPlayer, ItemStack, Boolean>> USABLE_ITEMS = new HashMap<>();
 
     private final LocalPlayer owner;
@@ -166,5 +169,9 @@ public class GhostPlayer extends LocalPlayer {
     @Override
     public boolean shouldShowName() {
         return false;
+    }
+
+    public static <S> boolean isGhost(S state) {
+        return state instanceof AvatarRenderState avatarRenderState && ParkourPractice.isActivated() && avatarRenderState.id == ParkourPractice.getGhost().getId();
     }
 }

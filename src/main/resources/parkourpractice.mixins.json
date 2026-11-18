@@ -4,9 +4,11 @@
   "package": "io.github.thevoidblock.parkourpractice.mixin",
   "compatibilityLevel": "JAVA_25",
   "client": [
+    "AvatarRendererMixin",
     "CameraMixin",
     "ClientCommonPacketListenerImplAccessor",
     "ClientPacketListenerAccessor",
+    "EquipmentLayerRendererMixin",
     "GuiGraphicsExtractorMixin",
     "KeyboardInputMixin",
     "LevelExtractorMixin",
