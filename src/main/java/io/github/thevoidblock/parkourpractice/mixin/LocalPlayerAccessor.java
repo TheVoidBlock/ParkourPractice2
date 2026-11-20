@@ -8,4 +8,7 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 public interface LocalPlayerAccessor {
     @Accessor
     boolean getWasSprinting();
+
+    @Accessor
+    void setAutoJumpEnabled(boolean autoJumpEnabled);
 }

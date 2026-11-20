@@ -33,6 +33,8 @@ public class GhostPlayer extends LocalPlayer {
     private final LocalPlayer owner;
     private final ClientLevel clientLevel;
 
+    private boolean ghostMode = false;
+
     public GhostPlayer(Minecraft minecraft, LocalPlayer owner) {
         Objects.requireNonNull(minecraft.player);
 
@@ -61,7 +63,31 @@ public class GhostPlayer extends LocalPlayer {
         this.snapTo(owner.position(), owner.getYRot(), owner.getXRot());
         this.setDeltaMovement(owner.getDeltaMovement());
 
+        ((LocalPlayerAccessor) this).setAutoJumpEnabled(minecraft.options.autoJump().get());
+
         syncEntityData();
+    }
+
+    public boolean isGhostMode() {
+        return ghostMode;
+    }
+
+    public void setGhostMode(boolean ghostMode) {
+        this.ghostMode = ghostMode;
+
+        var abilities = this.getAbilities();
+
+        abilities.mayfly = ghostMode;
+        abilities.flying = ghostMode;
+
+        if(this.isFallFlying()) {
+            this.stopFallFlying();
+        }
+    }
+
+    @Override
+    public boolean isSpectator() {
+        return this.ghostMode;
     }
 
     private void syncEntityData() {

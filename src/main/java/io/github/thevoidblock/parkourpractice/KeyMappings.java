@@ -1,6 +1,7 @@
 package io.github.thevoidblock.parkourpractice;
 
 import com.mojang.blaze3d.platform.InputConstants;
+import io.github.thevoidblock.parkourpractice.ghost.GhostPlayer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.minecraft.client.KeyMapping;
@@ -13,8 +14,7 @@ public class KeyMappings {
 
     public static final KeyMapping ACTIVATE = registerKeybind("activate", InputConstants.KEY_F4);
     public static final KeyMapping RESET = registerKeybind("reset", InputConstants.KEY_F6);
-    public static final KeyMapping FLIGHT = registerKeybind("flight", InputConstants.UNKNOWN.getValue());
-    public static final KeyMapping NO_CLIP = registerKeybind("no_clip", InputConstants.UNKNOWN.getValue());
+    public static final KeyMapping GHOST_MODE = registerKeybind("ghost-mode", InputConstants.UNKNOWN.getValue());
 
     public static void initialize() {
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
@@ -22,6 +22,20 @@ public class KeyMappings {
 
             if(ACTIVATE.consumeClick()) {
                 ParkourPractice.toggle();
+            }
+
+            if(RESET.consumeClick()) {
+                if(ParkourPractice.isActivated()) {
+                    ParkourPractice.deactivate();
+                    ParkourPractice.activate();
+                }
+            }
+
+            if(GHOST_MODE.consumeClick()) {
+                if(ParkourPractice.isActivated()) {
+                    GhostPlayer ghost = ParkourPractice.getGhost();
+                    ghost.setGhostMode(!ghost.isGhostMode());
+                }
             }
         });
     }
