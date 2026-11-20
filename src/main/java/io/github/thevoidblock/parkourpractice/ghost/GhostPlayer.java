@@ -132,7 +132,7 @@ public class GhostPlayer extends LocalPlayer {
     }
 
     private void predictElytra() {
-        if(this.isFallFlying() && this.onGround()) {
+        if(this.isFallFlying() && !this.canGlide()) {
             this.stopFallFlying();
         }
     }
