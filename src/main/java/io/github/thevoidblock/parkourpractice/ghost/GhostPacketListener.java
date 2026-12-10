@@ -30,7 +30,8 @@ public class GhostPacketListener extends ClientPacketListener {
                         ((ClientCommonPacketListenerImplAccessor) handler).getCustomReportDetails(),
                         handler.serverLinks(),
                         handler.getSeenPlayers(),
-                        ((ClientCommonPacketListenerImplAccessor) handler).getSeenInsecureChatWarning()
+                        ((ClientCommonPacketListenerImplAccessor) handler).getSeenInsecureChatWarning(),
+                        handler.commandSuggestions()
                 )
         );
     }
