@@ -19,3 +19,6 @@ Parkour Practice has several client predictions to allow for practicing mechanic
 - Ender pearl usage & cooldown
 
 If there are any other client predictions/practice features you would like to see, please open an issue in the [GitHub](https://github.com/TheVoidBlock/ParkourPractice2).
+
+## V1 Source Code
+Parkour Practice 2.0.0 is a full rewrite of the mod on a new GitHub repository. You can find the source code for version 1.x.x [here](https://github.com/TheVoidBlock/ParkourPractice).
