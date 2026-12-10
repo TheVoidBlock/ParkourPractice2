@@ -4,6 +4,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.blaze3d.vertex.PoseStack;
+import io.github.thevoidblock.parkourpractice.ghost.GhostManager;
 import io.github.thevoidblock.parkourpractice.ghost.GhostPlayer;
 import net.minecraft.client.model.Model;
 import net.minecraft.client.renderer.OrderedSubmitNodeCollector;
@@ -46,6 +47,6 @@ public class EquipmentLayerRendererMixin {
 
     @Unique
     private <S> void submitGhostArmor(OrderedSubmitNodeCollector instance, Model<? super S> model, S state, PoseStack poseStack, RenderType renderType, int lightCoords, int overlayCoords, int tintedColor, @Nullable UvMapping uvMapping, int outlineColor, Operation<Void> original, Identifier texture) {
-        original.call(instance, model, state, poseStack, GhostPlayer.isGhost(state) ? RenderTypes.entityTranslucent(texture) : renderType, lightCoords, overlayCoords, GhostPlayer.isGhost(state) ? ((tintedColor & 0x00FFFFFF) | GhostPlayer.TINT_COLOR) : tintedColor, uvMapping, outlineColor);
+        original.call(instance, model, state, poseStack, GhostManager.isGhost(state) ? RenderTypes.entityTranslucent(texture) : renderType, lightCoords, overlayCoords, GhostManager.isGhost(state) ? ((tintedColor & 0x00FFFFFF) | GhostPlayer.TINT_COLOR) : tintedColor, uvMapping, outlineColor);
     }
 }

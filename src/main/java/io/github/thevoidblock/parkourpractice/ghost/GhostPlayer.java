@@ -1,12 +1,10 @@
 package io.github.thevoidblock.parkourpractice.ghost;
 
-import io.github.thevoidblock.parkourpractice.ParkourPractice;
 import io.github.thevoidblock.parkourpractice.mixin.LocalPlayerAccessor;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.KeyboardInput;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.world.InteractionHand;
@@ -17,7 +15,6 @@ import net.minecraft.world.entity.player.PlayerSkin;
 import net.minecraft.world.entity.projectile.FireworkRocketEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.UseCooldown;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.phys.Vec3;
@@ -30,14 +27,14 @@ import java.util.function.BiFunction;
 public class GhostPlayer extends LocalPlayer {
     public static final int TINT_COLOR = 0x80FFFFFF;
 
-    private static final Map<Item, BiFunction<GhostPlayer, ItemStack, Boolean>> USABLE_ITEMS = new HashMap<>();
+    private final Map<Item, BiFunction<GhostPlayer, ItemStack, Boolean>> usableItems;
 
     private final LocalPlayer owner;
     private final ClientLevel clientLevel;
 
     private boolean spectator = false;
 
-    public GhostPlayer(Minecraft minecraft, LocalPlayer owner) {
+    public GhostPlayer(Minecraft minecraft, LocalPlayer owner, Map<Item, BiFunction<GhostPlayer, ItemStack, Boolean>> usableItems) {
         Objects.requireNonNull(minecraft.player);
 
         super(
@@ -54,6 +51,7 @@ public class GhostPlayer extends LocalPlayer {
 
         this.owner = owner;
         this.clientLevel = minecraft.level;
+        this.usableItems = usableItems;
 
         this.input = new KeyboardInput(minecraft.options);
 
@@ -104,12 +102,7 @@ public class GhostPlayer extends LocalPlayer {
         inventory.setSelectedSlot(ownerInventory.getSelectedSlot());
     }
 
-    public static void initializeUsableItems() {
-        USABLE_ITEMS.put(Items.ENDER_PEARL, (ghost, _) -> ghost.spawnGhostPearl());
-        USABLE_ITEMS.put(Items.FIREWORK_ROCKET, GhostPlayer::spawnGhostRocket);
-    }
-
-    private boolean spawnGhostPearl() {
+    boolean spawnGhostPearl() {
         GhostThrownEnderpearl pearl = new GhostThrownEnderpearl(EntityTypes.ENDER_PEARL, this.level());
 
         Vec3 eyePos = this.getEyePosition();
@@ -121,7 +114,7 @@ public class GhostPlayer extends LocalPlayer {
         return true;
     }
 
-    private boolean spawnGhostRocket(ItemStack stack) {
+    boolean spawnGhostRocket(ItemStack stack) {
         if(!this.isFallFlying()) {
             return false;
         }
@@ -141,11 +134,11 @@ public class GhostPlayer extends LocalPlayer {
             ItemStack stack = this.getItemInHand(hand);
             Item item = stack.getItem();
 
-            if(this.getCooldowns().isOnCooldown(stack) || !USABLE_ITEMS.containsKey(stack.getItem())) {
+            if(this.getCooldowns().isOnCooldown(stack) || !this.usableItems.containsKey(stack.getItem())) {
                 continue;
             }
 
-            if(USABLE_ITEMS.get(item).apply(this, stack)) {
+            if(this.usableItems.get(item).apply(this, stack)) {
                 this.swing(hand, stack.getInteractAnimation(), false);
                 this.itemUsed(hand);
 
@@ -191,7 +184,7 @@ public class GhostPlayer extends LocalPlayer {
 
     @Override
     protected boolean isControlledCamera() {
-        return ParkourPractice.isActivated();
+        return GhostManager.isActivated();
     }
 
     @Override
@@ -208,9 +201,5 @@ public class GhostPlayer extends LocalPlayer {
     @Override
     public @Nullable GameType gameMode() {
         return this.isSpectator() ? GameType.SPECTATOR : super.gameMode();
-    }
-
-    public static <S> boolean isGhost(S state) {
-        return state instanceof AvatarRenderState avatarRenderState && ParkourPractice.isActivated() && avatarRenderState.id == ParkourPractice.getGhost().getId();
     }
 }

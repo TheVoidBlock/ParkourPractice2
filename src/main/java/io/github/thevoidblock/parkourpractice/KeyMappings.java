@@ -1,6 +1,7 @@
 package io.github.thevoidblock.parkourpractice;
 
 import com.mojang.blaze3d.platform.InputConstants;
+import io.github.thevoidblock.parkourpractice.ghost.GhostManager;
 import io.github.thevoidblock.parkourpractice.ghost.GhostPlayer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
@@ -21,19 +22,19 @@ public class KeyMappings {
             if(client.player == null) return;
 
             if(ACTIVATE.consumeClick()) {
-                ParkourPractice.toggle();
+                GhostManager.toggle();
             }
 
             if(RESET.consumeClick()) {
-                if(ParkourPractice.isActivated()) {
-                    ParkourPractice.deactivate();
-                    ParkourPractice.activate();
+                if(GhostManager.isActivated()) {
+                    GhostManager.deactivate();
+                    GhostManager.activate();
                 }
             }
 
             if(GHOST_MODE.consumeClick()) {
-                if(ParkourPractice.isActivated()) {
-                    GhostPlayer ghost = ParkourPractice.getGhost();
+                if(GhostManager.isActivated()) {
+                    GhostPlayer ghost = GhostManager.getGhost();
                     ghost.setSpectator(!ghost.isSpectator());
                 }
             }

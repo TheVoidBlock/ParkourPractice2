@@ -2,7 +2,7 @@ package io.github.thevoidblock.parkourpractice.mixin;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import io.github.thevoidblock.parkourpractice.ParkourPractice;
+import io.github.thevoidblock.parkourpractice.ghost.GhostManager;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.KeyboardInput;
 import net.minecraft.client.player.LocalPlayer;
@@ -19,7 +19,7 @@ public class KeyboardInputMixin {
         LocalPlayer clientPlayer = Minecraft.getInstance().player;
         KeyboardInput self = (KeyboardInput) (Object) this;
 
-        return ParkourPractice.isActivated() && clientPlayer != null && self == clientPlayer.input ?
+        return GhostManager.isActivated() && clientPlayer != null && self == clientPlayer.input ?
                 new Input(false, false, false, false, false, false, false) : keyPresses;
     }
 }

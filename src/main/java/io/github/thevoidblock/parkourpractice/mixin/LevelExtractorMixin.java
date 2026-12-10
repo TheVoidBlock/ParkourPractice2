@@ -7,7 +7,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.llamalad7.mixinextras.sugar.ref.LocalRef;
-import io.github.thevoidblock.parkourpractice.ParkourPractice;
+import io.github.thevoidblock.parkourpractice.ghost.GhostManager;
 import io.github.thevoidblock.parkourpractice.ghost.GhostPlayer;
 import net.minecraft.client.Camera;
 import net.minecraft.client.DeltaTracker;
@@ -27,7 +27,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class LevelExtractorMixin {
     @WrapOperation(method = "extractVisibleEntities", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/Camera;entity()Lnet/minecraft/world/entity/Entity;"))
     private Entity entity(Camera instance, Operation<Entity> original) {
-        return ParkourPractice.isActivated() ? ParkourPractice.getGhost() : original.call(instance);
+        return GhostManager.isActivated() ? GhostManager.getGhost() : original.call(instance);
     }
 
     @Definition(id = "camera", local = @Local(type = Camera.class))
@@ -36,13 +36,13 @@ public class LevelExtractorMixin {
     @Expression("camera.getCameraEntity() == entity")
     @ModifyExpressionValue(method = "extractVisibleEntities", at = @At("MIXINEXTRAS:EXPRESSION"))
     private boolean onCompareCameraEntity(boolean original, Camera camera, @Local(name = "entity") Entity entity) {
-        return original || (ParkourPractice.isActivated() && entity == Minecraft.getInstance().player);
+        return original || (GhostManager.isActivated() && entity == Minecraft.getInstance().player);
     }
 
     @WrapOperation(method = "extractPlayerState", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/player/FirstPersonHandsAndItems;extractRenderState(Lnet/minecraft/client/player/LocalPlayer;FLnet/minecraft/client/renderer/state/level/FirstPersonHandsAndItemsRenderState;)V"))
     private void extractGhostHandsAndItems(FirstPersonHandsAndItems instance, LocalPlayer player, float partialTicks, FirstPersonHandsAndItemsRenderState state, Operation<Void> original) {
-        if (ParkourPractice.isActivated()) {
-            GhostPlayer ghost = ParkourPractice.getGhost();
+        if (GhostManager.isActivated()) {
+            GhostPlayer ghost = GhostManager.getGhost();
             ghost.firstPersonHandsAndItems().extractRenderState(ghost, partialTicks, state);
         } else {
             original.call(instance, player, partialTicks, state);
@@ -55,8 +55,8 @@ public class LevelExtractorMixin {
     @Expression("localPlayer = this.minecraft.player")
     @Inject(method = "extractPlayerState", at = @At(value = "MIXINEXTRAS:EXPRESSION", shift = At.Shift.AFTER))
     private void extractGhostState(Camera camera, DeltaTracker deltaTracker, float worldPartialTicks, PlayerRenderState state, CallbackInfo ci, @Local(name = "player") LocalRef<LocalPlayer> player) {
-        if(ParkourPractice.isActivated()) {
-            player.set(ParkourPractice.getGhost());
+        if(GhostManager.isActivated()) {
+            player.set(GhostManager.getGhost());
         }
     }
 }

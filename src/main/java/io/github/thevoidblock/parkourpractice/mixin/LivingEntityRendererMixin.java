@@ -4,7 +4,7 @@ import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import io.github.thevoidblock.parkourpractice.ParkourPractice;
+import io.github.thevoidblock.parkourpractice.ghost.GhostManager;
 import io.github.thevoidblock.parkourpractice.ghost.GhostPlayer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
@@ -18,16 +18,16 @@ import org.spongepowered.asm.mixin.injection.At;
 public class LivingEntityRendererMixin<S extends LivingEntityRenderState> {
     @WrapOperation(method = "shouldShowName(Lnet/minecraft/world/entity/LivingEntity;D)Z", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/Minecraft;getCameraEntity()Lnet/minecraft/world/entity/Entity;"))
     Entity showOwnName(Minecraft instance, Operation<Entity> original) {
-        return ParkourPractice.isActivated() ? ParkourPractice.getGhost() : original.call(instance);
+        return GhostManager.isActivated() ? GhostManager.getGhost() : original.call(instance);
     }
 
     @WrapMethod(method = "getRenderType")
     protected RenderType getRenderType(S state, boolean isBodyVisible, boolean forceTransparent, boolean appearGlowing, Operation<RenderType> original) {
-        return original.call(state, isBodyVisible, GhostPlayer.isGhost(state) || forceTransparent, appearGlowing);
+        return original.call(state, isBodyVisible, GhostManager.isGhost(state) || forceTransparent, appearGlowing);
     }
 
     @ModifyReturnValue(method = "getModelTint", at = @At("RETURN"))
     private int makeGhostTranslucent(int original, S state) {
-        return GhostPlayer.isGhost(state) ? GhostPlayer.TINT_COLOR : original;
+        return GhostManager.isGhost(state) ? GhostPlayer.TINT_COLOR : original;
     }
 }

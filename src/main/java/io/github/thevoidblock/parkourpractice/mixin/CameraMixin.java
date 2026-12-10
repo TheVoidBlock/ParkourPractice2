@@ -3,7 +3,7 @@ package io.github.thevoidblock.parkourpractice.mixin;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import io.github.thevoidblock.parkourpractice.ParkourPractice;
+import io.github.thevoidblock.parkourpractice.ghost.GhostManager;
 import net.minecraft.client.Camera;
 import net.minecraft.world.entity.Entity;
 import org.jspecify.annotations.Nullable;
@@ -18,9 +18,9 @@ public abstract class CameraMixin {
 
     @WrapMethod(method = "alignWithEntity")
     private void alignWithEntity(float partialTicks, Operation<Void> original) {
-        if(ParkourPractice.isActivated()) {
+        if(GhostManager.isActivated()) {
             Entity originalEntity = this.entity;
-            this.entity = ParkourPractice.getGhost();
+            this.entity = GhostManager.getGhost();
             original.call(partialTicks);
             this.entity = originalEntity;
         } else {
@@ -30,6 +30,6 @@ public abstract class CameraMixin {
 
     @WrapOperation(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;getEyeHeight()F"))
     public float tick(Entity instance, Operation<Float> original) {
-        return ParkourPractice.isActivated() ? ParkourPractice.getGhost().getEyeHeight() : original.call(instance);
+        return GhostManager.isActivated() ? GhostManager.getGhost().getEyeHeight() : original.call(instance);
     }
 }

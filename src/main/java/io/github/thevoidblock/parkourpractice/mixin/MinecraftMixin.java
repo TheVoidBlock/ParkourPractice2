@@ -4,7 +4,7 @@ import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-import io.github.thevoidblock.parkourpractice.ParkourPractice;
+import io.github.thevoidblock.parkourpractice.ghost.GhostManager;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.component.SwingAnimation;
@@ -17,8 +17,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class MinecraftMixin {
     @WrapMethod(method = "startAttack")
     public boolean startAttack(Operation<Boolean> original) {
-        if(ParkourPractice.isActivated()) {
-            ParkourPractice.getGhost().swing(InteractionHand.MAIN_HAND, SwingAnimation.DEFAULT, false);
+        if(GhostManager.isActivated()) {
+            GhostManager.getGhost().swing(InteractionHand.MAIN_HAND, SwingAnimation.DEFAULT, false);
             return false;
         } else {
             return original.call();
@@ -29,15 +29,15 @@ public class MinecraftMixin {
     @Expression("this.rightClickDelay = 4")
     @Inject(method = "startUseItem", at = @At(value = "MIXINEXTRAS:EXPRESSION", shift = At.Shift.AFTER), cancellable = true)
     public void startUseItem(CallbackInfo ci) {
-        if(ParkourPractice.isActivated()) {
-            ParkourPractice.getGhost().tryUseItem();
+        if(GhostManager.isActivated()) {
+            GhostManager.getGhost().tryUseItem();
             ci.cancel();
         }
     }
 
     @WrapMethod(method = "continueAttack")
     public void continueAttack(boolean down, Operation<Void> original) {
-        if(!ParkourPractice.isActivated()) {
+        if(!GhostManager.isActivated()) {
             original.call(down);
         }
     }

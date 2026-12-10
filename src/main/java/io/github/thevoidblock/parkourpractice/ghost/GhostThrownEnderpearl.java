@@ -1,6 +1,5 @@
 package io.github.thevoidblock.parkourpractice.ghost;
 
-import io.github.thevoidblock.parkourpractice.ParkourPractice;
 import io.github.thevoidblock.parkourpractice.mixin.ThrownEnderpearlAccessor;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrownEnderpearl;
@@ -18,7 +17,7 @@ public class GhostThrownEnderpearl extends ThrownEnderpearl {
     protected void onHit(final @NonNull HitResult hitResult) {
         super.onHit(hitResult);
 
-        GhostPlayer ghostPlayer = ParkourPractice.getGhost();
+        GhostPlayer ghostPlayer = GhostManager.getGhost();
 
         if(ghostPlayer == null) {
             return;
