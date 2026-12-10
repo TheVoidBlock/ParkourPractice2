@@ -1,7 +1,7 @@
 package io.github.thevoidblock.parkourpractice;
 
 import io.github.thevoidblock.parkourpractice.ghost.GhostPlayer;
-import io.github.thevoidblock.parkourpractice.ghost.Util;
+import io.github.thevoidblock.parkourpractice.ghost.GhostUtil;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLevelEvents;
 import net.minecraft.client.Minecraft;
@@ -52,7 +52,7 @@ public class ParkourPractice implements ClientModInitializer {
         LOGGER.info("Activating ghost player");
 
         ghostPlayer = new GhostPlayer(minecraft, minecraft.player);
-        Util.addEntity(minecraft.level, ghostPlayer);
+        GhostUtil.addEntity(minecraft.level, ghostPlayer);
     }
 
     public static void deactivate() {

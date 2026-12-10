@@ -9,6 +9,7 @@
     "ClientCommonPacketListenerImplAccessor",
     "ClientPacketListenerAccessor",
     "EquipmentLayerRendererMixin",
+    "GameRendererMixin",
     "GuiGraphicsExtractorMixin",
     "KeyboardInputMixin",
     "LevelExtractorMixin",
@@ -28,6 +29,7 @@
   },
   "mixins": [
     "FireworkRocketEntityAccessor",
+    "HudMixin",
     "ThrownEnderpearlAccessor"
   ]
 }

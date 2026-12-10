@@ -1,11 +1,13 @@
 package io.github.thevoidblock.parkourpractice.ghost;
 
+import io.github.thevoidblock.parkourpractice.ParkourPractice;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.GameType;
 
 import java.util.Random;
 
-public class Util {
+public class GhostUtil {
     private static final int ID_ASSIGNMENT_ATTEMPT_LIMIT = 1_000;
     private static final Random RANDOM = new Random();
 
@@ -30,5 +32,9 @@ public class Util {
     public static void addEntity(ClientLevel level, Entity entity) {
         entity.setId(getFreeEntityId(level));
         level.addEntity(entity);
+    }
+
+    public static GameType activeRenderingGameMode(GameType original) {
+        return ParkourPractice.isActivated() ? ParkourPractice.getGhost().gameMode() : original;
     }
 }

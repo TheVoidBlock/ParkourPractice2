@@ -19,8 +19,10 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.UseCooldown;
+import net.minecraft.world.level.GameType;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
 import java.util.*;
 import java.util.function.BiFunction;
@@ -114,7 +116,7 @@ public class GhostPlayer extends LocalPlayer {
         pearl.setPos(eyePos);
         pearl.shootFromRotation(this, this.getXRot(), this.getYRot(), 0.0F, 1.5F, 1.0F);
 
-        Util.addEntity(clientLevel, pearl);
+        GhostUtil.addEntity(clientLevel, pearl);
 
         return true;
     }
@@ -125,7 +127,7 @@ public class GhostPlayer extends LocalPlayer {
         }
 
         FireworkRocketEntity firework = new GhostFireworkRocketEntity(this.level(), stack, this);
-        Util.addEntity(clientLevel, firework);
+        GhostUtil.addEntity(clientLevel, firework);
 
         return true;
     }
@@ -201,6 +203,11 @@ public class GhostPlayer extends LocalPlayer {
     @Override
     public boolean shouldShowName() {
         return false;
+    }
+
+    @Override
+    public @Nullable GameType gameMode() {
+        return this.isSpectator() ? GameType.SPECTATOR : super.gameMode();
     }
 
     public static <S> boolean isGhost(S state) {
