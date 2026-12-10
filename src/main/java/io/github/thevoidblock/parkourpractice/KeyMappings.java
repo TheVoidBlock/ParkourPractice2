@@ -6,15 +6,12 @@ import io.github.thevoidblock.parkourpractice.ghost.GhostPlayer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.minecraft.client.KeyMapping;
-import net.minecraft.resources.Identifier;
-
-import static io.github.thevoidblock.parkourpractice.ParkourPractice.MOD_ID;
 
 public class KeyMappings {
-    private static final KeyMapping.Category CATEGORY = new KeyMapping.Category(Identifier.fromNamespaceAndPath(MOD_ID, "main"));
+    private static final KeyMapping.Category CATEGORY = new KeyMapping.Category(ParkourPractice.id("main"));
 
     public static final KeyMapping ACTIVATE = registerKeybind("activate", InputConstants.KEY_F4);
-    public static final KeyMapping RESET = registerKeybind("reset", InputConstants.KEY_F6);
+    public static final KeyMapping RESET = registerKeybind("reset", InputConstants.UNKNOWN.getValue());
     public static final KeyMapping GHOST_MODE = registerKeybind("ghost-mode", InputConstants.UNKNOWN.getValue());
 
     public static void initialize() {
