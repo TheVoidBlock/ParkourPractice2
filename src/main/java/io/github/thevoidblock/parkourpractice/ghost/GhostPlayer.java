@@ -33,7 +33,7 @@ public class GhostPlayer extends LocalPlayer {
     private final LocalPlayer owner;
     private final ClientLevel clientLevel;
 
-    private boolean ghostMode = false;
+    private boolean spectator = false;
 
     public GhostPlayer(Minecraft minecraft, LocalPlayer owner) {
         Objects.requireNonNull(minecraft.player);
@@ -68,12 +68,8 @@ public class GhostPlayer extends LocalPlayer {
         syncEntityData();
     }
 
-    public boolean isGhostMode() {
-        return ghostMode;
-    }
-
-    public void setGhostMode(boolean ghostMode) {
-        this.ghostMode = ghostMode;
+    public void setSpectator(boolean ghostMode) {
+        this.spectator = ghostMode;
 
         var abilities = this.getAbilities();
 
@@ -87,7 +83,7 @@ public class GhostPlayer extends LocalPlayer {
 
     @Override
     public boolean isSpectator() {
-        return this.ghostMode;
+        return this.spectator;
     }
 
     private void syncEntityData() {
@@ -135,6 +131,10 @@ public class GhostPlayer extends LocalPlayer {
     }
 
     public void tryUseItem() {
+        if(this.isSpectator()) {
+            return;
+        }
+
         for(InteractionHand hand : InteractionHand.values()) {
             ItemStack stack = this.getItemInHand(hand);
             Item item = stack.getItem();

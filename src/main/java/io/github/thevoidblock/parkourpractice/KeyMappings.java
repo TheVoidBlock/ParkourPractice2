@@ -34,7 +34,7 @@ public class KeyMappings {
             if(GHOST_MODE.consumeClick()) {
                 if(ParkourPractice.isActivated()) {
                     GhostPlayer ghost = ParkourPractice.getGhost();
-                    ghost.setGhostMode(!ghost.isGhostMode());
+                    ghost.setSpectator(!ghost.isSpectator());
                 }
             }
         });
