@@ -12,7 +12,7 @@ public class KeyMappings {
 
     public static final KeyMapping ACTIVATE = registerKeybind("activate", InputConstants.KEY_F4);
     public static final KeyMapping RESET = registerKeybind("reset", InputConstants.UNKNOWN.getValue());
-    public static final KeyMapping GHOST_MODE = registerKeybind("ghost-mode", InputConstants.UNKNOWN.getValue());
+    public static final KeyMapping SPECTATOR = registerKeybind("spectator", InputConstants.UNKNOWN.getValue());
 
     public static void initialize() {
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
@@ -29,7 +29,7 @@ public class KeyMappings {
                 }
             }
 
-            if(GHOST_MODE.consumeClick()) {
+            if(SPECTATOR.consumeClick()) {
                 if(GhostManager.isActivated()) {
                     GhostPlayer ghost = GhostManager.getGhost();
                     ghost.setSpectator(!ghost.isSpectator());
